@@ -202,7 +202,7 @@
       .conn-state span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:2px}
       .code-warn{display:none;border:1px solid #fbbf2455;background:#fbbf2414;color:#fde68a;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;margin-top:10px}
       .code-warn.show{display:block}
-      .share-row{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+      .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
       .btn-wa{background:#1faa55;border:0;color:#fff}
       .btn-fb{background:#1877f2;border:0;color:#fff}
       /* ---------- game ---------- */
@@ -300,9 +300,9 @@
       <aside class="online-rail" id="online-rail" aria-label="Personas en línea en la plataforma">
         <div class="online-rail-head">
           <h3><i aria-hidden="true"></i>EN LÍNEA AHORA</h3>
-          <span class="online-count" id="online-count" title="Personas en línea en esta sesión">0</span>
+          <span class="online-count" id="online-count" title="Personas en línea en la plataforma">0</span>
         </div>
-        <div class="people-scroll" id="people-list"><p class="lobby-empty">En esta sesión: al entrar con tu nombre, apareces aquí como persona dentro de la plataforma.</p></div>
+        <div class="people-scroll" id="people-list"><p class="lobby-empty">Entra con tu nombre para aparecer aquí y ver a las demás personas en línea.</p></div>
         <div id="invite-target-box" style="display:none;margin-top:12px;padding-top:11px;border-top:1px solid #ffffff10">
           <div class="online-rail-head" style="margin-bottom:2px"><h3 style="font-size:12.5px">INVITACIÓN POR ENVIAR</h3></div>
           <div id="invite-target"></div>
@@ -321,7 +321,7 @@
           <input type="text" id="inp-challenge-who" maxlength="18" placeholder="Nombre de la persona" autocomplete="off" />
           <button type="button" class="primary" id="btn-challenge-who">Retarlo</button>
         </div>
-        <p class="note" style="margin-top:8px">Escribe el nombre de la persona que quieres retar y crea un reto dirigido a ella: le llegará con tu enlace de invitación y al entrar a la plataforma verá tu reto para aceptarlo o rechazarlo.</p>
+        <p class="note" style="margin-top:8px">Escribe el nombre de la persona que quieres retar. Si creas el reto como público, le aparecerá en «Retos disponibles»; también podrás enviarle tu enlace de invitación.</p>
       </aside>
 
       <!-- ============ HOME ============ -->
@@ -334,7 +334,7 @@
           <span class="cover-tag">PIEDRA · PAPEL · <b>TIJERAS</b></span>
         </div>
         <h1>¿Quién manda<br /><span class="hl">en el</span> <span class="hl2">duelo?</span></h1>
-        <p class="sub">Un solo enlace de invitación para retar: crea tu reto y envía <b style="color:#e6edfa">un enlace</b> por WhatsApp. Tu rival lo toca, entra a El Reto y ahí ve tres botones claros: <b style="color:#e6edfa">aceptar el reto, rechazarlo o crear un reto nuevo</b>. Solo si acepta, te devuelve con un toque su confirmación para conectar los teléfonos y jugar. Sin cuentas y sin códigos para copiar.</p>
+        <p class="sub">Crea tu reto y comparte <b style="color:#e6edfa">un solo enlace</b> por WhatsApp. Tu rival lo toca, entra a El Reto y decide: <b style="color:#e6edfa">aceptar, rechazar o crear un reto nuevo</b>. Si acepta, la partida empieza automáticamente en los dos teléfonos, sin confirmaciones de vuelta.</p>
 
         <label class="flabel" for="inp-name">TU NOMBRE</label>
         <input type="text" id="inp-name" maxlength="18" placeholder="Ej. Jhon" autocomplete="off" />
@@ -360,22 +360,22 @@
         </div>
 
         <div class="lobby-box" id="handoff-box" style="display:none">
-          <h3>RESPUESTA DE TU RETO</h3>
+          <h3>AVISO</h3>
           <div class="conn-state searching" id="handoff-state"><span class="dot" aria-hidden="true"></span><div><strong id="handoff-title">Entregando la respuesta…</strong><span id="handoff-text">Pasando la respuesta a la pestaña donde creaste el reto.</span></div></div>
           <p class="note" style="margin-top:10px">Esta pestaña es solo el mensajero: el juego sigue en la pestaña donde creaste el reto.</p>
         </div>
 
         <div class="lobby-box" id="lobby-box">
           <h3>RETOS DISPONIBLES EN LA PLATAFORMA</h3>
-          <p class="note" style="margin:0 0 6px">Aquí se ven los retos publicados en esta sesión de la plataforma: el reto que te llegó por enlace y los que publiques tú. Quien reciba tu enlace entra a la misma plataforma y ahí acepta o rechaza el reto.</p>
-          <div id="lobby-list"><p class="lobby-empty" id="lobby-empty">Todavía no hay retos publicados en esta sesión. Publica el tuyo con visibilidad «Público» y aparecerá en esta lista de esta sesión; para retar a otra persona, envíale tu enlace de invitación.</p></div>
+          <p class="note" style="margin:0 0 6px">Aquí aparecen en vivo los retos públicos creados por otras personas y el reto que te haya llegado por enlace. Toca «Aceptar reto» para verlo y decidir.</p>
+          <div id="lobby-list"><p class="lobby-empty" id="lobby-empty">Todavía no hay retos públicos esperando rival. Crea uno público o envía tu enlace de invitación.</p></div>
         </div>
 
         <div class="steps">
-          <div class="step"><span class="n">1</span><p><b>Entra con tu nombre:</b> al ingresar a la plataforma, lo primero que te pide es tu nombre. Con él apareces dentro de esta sesión y ves los retos disponibles de esta sesión.</p></div>
-          <div class="step"><span class="n">2</span><p><b>Crea o publica tu reto</b> y elige el formato: a mejor de 3, de 5, a 1 ronda o libre. Si lo publicas, queda en «Retos disponibles» de esta sesión; también genera <b>un solo enlace de invitación</b> para enviar a quien quieras retar.</p></div>
-          <div class="step"><span class="n">3</span><p><b>Envía ese enlace de invitación por WhatsApp</b> o reta a alguien que ya esté dentro. Al tocarlo, tu rival entra a la plataforma, pone su nombre y ve el reto ya creado con tres botones: <b>Aceptar el reto</b>, <b>Rechazar el reto</b> o <b>Crear un reto nuevo</b>. Nada se acepta solo: él decide primero.</p></div>
-          <div class="step"><span class="n">4</span><p><b>Solo si acepta</b>, la plataforma le muestra un botón para enviarte su confirmación con un toque y conectar los dos teléfonos: tú la tocas, vuelves a esta misma plataforma y empieza la partida en vivo. Si rechaza, no pasa nada y puede crear su propio reto.</p></div>
+          <div class="step"><span class="n">1</span><p><b>Entra con tu nombre:</b> aparecerás en la lista de personas en línea y podrás ver los retos públicos disponibles.</p></div>
+          <div class="step"><span class="n">2</span><p><b>Crea tu reto</b> y elige el formato: mejor de 3, mejor de 5, 1 ronda o libre. El enlace de invitación se genera de inmediato; si lo haces público, también aparecerá en «Retos disponibles» para las demás personas.</p></div>
+          <div class="step"><span class="n">3</span><p><b>Envía el enlace por WhatsApp</b> o espera a que alguien acepte tu reto público. Tu rival verá tres botones: <b>Aceptar el reto</b>, <b>Rechazar el reto</b> o <b>Crear un reto nuevo</b>.</p></div>
+          <div class="step"><span class="n">4</span><p><b>Si acepta, juegan de una vez:</b> la partida se sincroniza sola en los dos teléfonos. Nadie tiene que devolver códigos ni confirmaciones por WhatsApp.</p></div>
         </div>
       </section>
 
@@ -390,26 +390,27 @@
           <label class="flabel">¿QUIÉN PUEDE ACEPTARLO?</label>
           <div class="segmented" id="vis-seg">
             <button type="button" data-vis="private" class="sel">Privado<small>Solo quien reciba tu enlace de invitación</small></button>
-            <button type="button" data-vis="public">Público<small>Aparece en «Retos disponibles» de esta sesión</small></button>
+            <button type="button" data-vis="public">Público<small>Aparece en «Retos disponibles» para todos</small></button>
           </div>
           <button type="button" class="primary full" id="btn-create-room" style="margin-top:16px">Crear reto y generar mi enlace</button>
           <div id="create-result" style="display:none">
             <div class="sig-steps">
-              <p><b>Este es tu enlace de invitación: el que tú envías.</b> Mándalo por WhatsApp a la persona que retas. Al tocarlo entra a El Reto y ve una pantalla donde puede <b>aceptar el reto, rechazarlo o crear un reto nuevo</b>. El reto no empieza hasta que lo acepte; si acepta, él te devuelve solo su confirmación con un toque.</p>
+              <p><b>Tu enlace de invitación ya está listo.</b> Envíalo por WhatsApp a la persona que retas. Al tocarlo entrará a El Reto y podrá <b>aceptar el reto, rechazarlo o crear un reto nuevo</b>.</p>
             </div>
             <label class="flabel" for="invite-link">TU ENLACE DE INVITACIÓN</label>
             <input type="text" class="link-input" id="invite-link" readonly />
             <div class="share-row">
-              <a class="primary btn-wa" id="btn-wa-invite" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+              <button type="button" class="secondary" id="btn-copy-invite" style="display:none">Copiar enlace</button>
+              <a class="primary btn-wa" id="btn-wa-invite" href="#" target="_blank" rel="noopener" style="display:none">Enviar por WhatsApp</a>
             </div>
             <div class="sig-steps">
-              <p><b>El reto ya quedó creado aquí, en esta misma plataforma.</b> Quédate en esta pantalla. Si tu rival acepta, la propia plataforma le mostrará el botón para conectarse contigo y te enviará su confirmación por WhatsApp: tócala y volverás a <b>esta misma plataforma</b>, donde los teléfonos se conectan solos. <b>No cierres esta pestaña</b> mientras tanto.</p>
+              <p><b>Quédate en esta pantalla.</b> En cuanto tu rival acepte, la partida empezará aquí automáticamente.</p>
             </div>
-            <div class="wait-status"><span id="wait-text">Esperando que tu rival acepte el reto en la plataforma</span><span class="dots"><i></i><i></i><i></i></span></div>
-            <div class="conn-state searching" id="create-state"><span class="dot" aria-hidden="true"></span><div><strong id="create-state-title">Generando rutas de conexión…</strong><span id="create-state-text">Buscando las mejores rutas por internet para que los dos teléfonos se conecten desde cualquier red.</span></div></div>
-            <p class="conn mid" id="create-conn">Generando tu invitación…</p>
-            <button type="button" class="secondary full" id="btn-retry-create" style="display:none;margin-top:10px">Reintentar: crear un reto nuevo</button>
-            <p class="note">Mantén esta pantalla abierta: aquí mismo verás si tu rival acepta y aquí empezará la partida. Si cierras o recargas, el reto guardado en el enlace deja de servir y hay que crear uno nuevo.</p>
+            <div class="wait-status"><span id="wait-text">Esperando que tu rival acepte el reto</span><span class="dots"><i></i><i></i><i></i></span></div>
+            <div class="conn-state searching" id="create-state"><span class="dot" aria-hidden="true"></span><div><strong id="create-state-title">Reto creado: esperando a tu rival</strong><span id="create-state-text">Comparte tu enlace. Cuando tu rival acepte, entrarán a la partida sin pasos adicionales.</span></div></div>
+            <p class="conn mid" id="create-conn">Crea tu reto para generar el enlace de invitación.</p>
+            <button type="button" class="secondary full" id="btn-retry-create" style="display:none;margin-top:10px">Crear un reto nuevo</button>
+            <p class="note">Mantén esta pantalla abierta mientras esperas. La conexión usa una plaza pública de mensajes con un código de sala aleatorio y largo; solo viajan tu nombre visible y las jugadas. No compartas datos personales.</p>
             <button type="button" class="ghost full" id="btn-cancel-room">Cancelar reto</button>
           </div>
         </div>
@@ -421,7 +422,7 @@
           <div class="eyebrow" style="text-align:left">YA ESTÁS EN EL RETO · MISMA PLATAFORMA</div>
           <h2>¡Te llegó un reto!</h2>
           <p class="invite-from" id="invite-from">Alguien te retó a <b>piedra, papel o tijeras en vivo</b> en esta misma plataforma.</p>
-          <p class="sub left" id="invite-detail" style="text-align:center;margin:8px auto 0">El reto ya quedó creado y guardado en el enlace que te enviaron: no tienes que ir a otra página ni buscar nada. Aquí mismo decides qué hacer.</p>
+          <p class="sub left" id="invite-detail" style="text-align:center;margin:8px auto 0">Aquí mismo decides qué hacer. Si aceptas, la partida empezará automáticamente cuando el retador responda; no tienes que enviar ninguna confirmación.</p>
           <p class="code-warn" id="invite-warn" role="alert"></p>
           <div id="invite-decision">
             <label class="flabel" for="inp-name-invite">TU NOMBRE (PARA JUGAR)</label>
@@ -436,7 +437,7 @@
           <div id="invite-rejected" style="display:none">
             <div class="invite-rejected">
               <div class="big">Reto rechazado</div>
-              <p class="sub">No aceptaste este reto y no se inició ninguna partida. Avísale por WhatsApp a quien te retó, si quieres, y cuando quieras puedes crear tu propio reto aquí mismo.</p>
+              <p class="sub">No aceptaste este reto y no se inició ninguna partida. Puedes crear tu propio reto cuando quieras.</p>
             </div>
             <div class="invite-decision">
               <button type="button" class="primary full" id="btn-rejected-new">Crear un reto nuevo</button>
@@ -451,26 +452,17 @@
       <section class="screen" id="scr-join">
         <button type="button" class="back" data-home>← Volver</button>
         <div class="panel">
-          <div class="eyebrow" style="text-align:left">RETO ACEPTADO · MISMA PLATAFORMA</div>
-          <h2>¡Aceptaste! A conectar</h2>
-          <p class="sub left">Ya decidiste en la pantalla anterior y sigues <b style="color:#e6edfa">en la misma plataforma</b>. Este es solo el paso técnico para conectar los dos teléfonos: con el botón de abajo le confirmas al retador, por WhatsApp, que aceptaste, y la partida empieza aquí mismo.</p>
+          <div class="eyebrow" style="text-align:left">RETO ACEPTADO · CONECTANDO</div>
+          <h2>¡Aceptaste! Conectando…</h2>
+          <p class="sub left">Estamos avisando al retador. Quédate en esta pantalla: en cuanto responda, la partida empezará aquí automáticamente.</p>
           <label class="flabel" for="inp-name-join">TU NOMBRE</label>
           <input type="text" id="inp-name-join" maxlength="18" placeholder="Ej. María" autocomplete="off" />
           <p class="code-warn" id="join-warn" role="alert"></p>
-          <p class="conn" id="join-conn">Preparando tu conexión dentro de El Reto…</p>
-          <div id="join-result" style="display:none">
-            <div class="sig-steps">
-              <p><b>Un solo toque para confirmar:</b> envía tu confirmación al retador. Cuando la toque, volverá a esta misma plataforma y los dos teléfonos se conectan solos: la partida empieza en este teléfono, sin salir de El Reto.</p>
-            </div>
-            <label class="flabel" for="join-answer-link">TU CONFIRMACIÓN DE ACEPTACIÓN</label>
-            <input type="text" class="link-input" id="join-answer-link" readonly />
-            <div class="share-row">
-              <a class="primary btn-wa" id="btn-wa-answer" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp y jugar</a>
-            </div>
-            <div class="wait-status"><span id="join-wait-text">Esperando que el retador toque tu confirmación</span><span class="dots"><i></i><i></i><i></i></span></div>
-            <div class="conn-state searching" id="join-state"><span class="dot" aria-hidden="true"></span><div><strong id="join-state-title">Buscando conexión…</strong><span id="join-state-text">Cuando el retador toque tu confirmación, volverá a esta misma plataforma y los teléfonos intentarán conectarse por internet, cada uno desde su propia red.</span></div></div>
-            <p class="note">Mantén esta pantalla abierta: en cuanto el retador toque tu confirmación, la partida empieza sola aquí, en El Reto. Esta pantalla espera varios minutos y, si la conexión falla, lo verás aquí con opción de reintentar.</p>
-            <button type="button" class="secondary full" id="btn-retry-join" style="display:none;margin-top:10px">Reintentar: pedir un reto nuevo</button>
+          <p class="conn" id="join-conn">Conectando con el retador…</p>
+          <div class="wait-status"><span id="join-wait-text">Esperando respuesta del retador</span><span class="dots"><i></i><i></i><i></i></span></div>
+            <div class="conn-state searching" id="join-state"><span class="dot" aria-hidden="true"></span><div><strong id="join-state-title">Conectando con el retador…</strong><span id="join-state-text">No necesitas enviar ninguna confirmación por WhatsApp.</span></div></div>
+            <p class="note">Mantén esta pantalla abierta. Si el retador ya no está esperando, verás un aviso y podrás pedir un enlace nuevo.</p>
+            <button type="button" class="secondary full" id="btn-retry-join" style="display:none;margin-top:10px">Volver al inicio</button>
           </div>
         </div>
       </section>
@@ -556,7 +548,7 @@
       <div class="entry-card">
         <div class="eyebrow">BIENVENIDO A LA PLATAFORMA</div>
         <h2 id="entry-title">¿Cómo te llamas?</h2>
-        <p class="sub">Para entrar a El Reto, primero dinos tu nombre. Con él apareces dentro de la plataforma en esta sesión, ves los retos disponibles de esta sesión y dejas tu nombre listo para retar y ser retado por enlace.</p>
+        <p class="sub">Para entrar a El Reto, primero dinos tu nombre. Con él apareces en la lista de personas en línea y ves los retos públicos disponibles.</p>
         <label class="flabel" for="inp-name-entry" style="text-align:left">TU NOMBRE</label>
         <input type="text" id="inp-name-entry" maxlength="18" placeholder="Ej. Jhon" autocomplete="off" />
         <button type="button" class="primary full" id="btn-enter-platform" style="margin-top:16px">Entrar a El Reto</button>
@@ -599,6 +591,7 @@
         localP1Pick:null,
         myReady:false, oppReady:false,
         myRematch:false, oppRematch:false,
+        roomCode:"", oppId:"", matchEpoch:0,
         finished:false
       };
 
@@ -752,349 +745,285 @@
         } else fallback();
       }
 
-      /* ================= WebRTC universal, desde cualquier red =================
-         La oferta y la respuesta SDP viajan dentro de enlaces que se
-         comparten por WhatsApp y se tocan: nadie copia ni pega códigos.
-         Para que cualquier persona con internet pueda jugar desde
-         cualquier lugar, la conexión usa servidores STUN públicos para
-         descubrir la dirección pública de cada teléfono y servidores
-         TURN de relevo como respaldo cuando una red bloquea la conexión
-         directa. Así los dos teléfonos NO necesitan estar en la misma
-         conexión: cada uno puede estar en su casa o en otra ciudad,
-         solo con acceso a internet. La partida sigue yendo directa (o relevada)
-         entre los dos teléfonos, sin cuentas. */
-      var pc = null, dc = null;
+      /* ================= Transporte en vivo sin servidor propio =================
+         Antes la conexión dependía de WebRTC/ICE y de devolver una
+         confirmación por WhatsApp; en redes que bloquean UDP/TURN ni
+         siquiera se generaba el enlace. Ahora los mensajes viajan por
+         pub/sub público ntfy sobre HTTPS (EventSource + POST):
+         - una "plaza" compartida para presencia y retos públicos;
+         - una sala por reto con código aleatorio de 128 bits que viaja
+           en el enlace de invitación, así crear el reto SIEMPRE genera
+           enlace sin depender de rutas de red.
+         Privacidad: los temas de sala son aleatorios y largos; solo se
+         envían el nombre visible, el formato y las jugadas (con
+         compromiso hash). No se envían datos personales. La plaza es
+         pública: cualquiera que conozca el tema puede ver nombres y
+         retos públicos, por eso los retos privados solo se comparten
+         por enlace. */
+      var NTFY_SERVERS = ["https://ntfy.envs.net", "https://ntfy.adminforge.de", "https://ntfy.sh"];
+      var ntfyIndex = 0;
+      var PLAZA_TOPIC = "elreto-v2-plaza-9d41c7a2";
       var onRoomMsg = null;
-      var connectTimer = null;
-      var iceTypesSeen = {};
-      var collectedCandidates = []; // strings "candidate:..." gathered via onicecandidate
-      var ICE_SERVERS = [
-        { urls: "stun:stun.l.google.com:19302" },
-        { urls: "stun:stun1.l.google.com:19302" },
-        { urls: "stun:stun.cloudflare.com:3478" },
-        { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
-        { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
-        { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" },
-        { urls: "turns:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
-      ]; // STUN + TURN públicos: conexión universal desde cualquier red y cualquier lugar
+      var plazaES = null, roomES = null;
+      var presenceTimer = null, challengeTimer = null, helloTimer = null;
+      var commitTimer = null, revealTimer = null;
+      var remotePeople = {}, remoteChallenges = {}, seenMsgIds = {};
+      var switchingServer = false;
+
+      function randomHex(n){
+        var out = "";
+        try{
+          var bytes = new Uint8Array(Math.ceil(n/2));
+          (window.crypto || {}).getRandomValues && crypto.getRandomValues(bytes);
+          for(var i=0;i<bytes.length;i++) out += ("0"+bytes[i].toString(16)).slice(-2);
+          if(out.replace(/0/g,"")) return out.slice(0,n);
+        }catch(e){}
+        while(out.length < n) out += Math.floor(Math.random()*16).toString(16);
+        return out.slice(0,n);
+      }
+      var clientId = (function(){
+        try{
+          var saved = sessionStorage.getItem("elreto-client-id");
+          if(saved && /^[a-f0-9]{16}$/.test(saved)) return saved;
+          var fresh = randomHex(16);
+          sessionStorage.setItem("elreto-client-id", fresh);
+          return fresh;
+        }catch(e){ return randomHex(16); }
+      })();
+      function ntfyServer(){ return NTFY_SERVERS[Math.min(ntfyIndex, NTFY_SERVERS.length-1)]; }
+      function roomTopic(code){ return "elreto-v2-room-" + code; }
+      function cleanName(n){ return String(n || "").replace(/[<>&"']/g,"").trim().slice(0,18); }
+      function validRoomCode(c){ return /^[a-f0-9]{32}$/.test(String(c || "")); }
+
+      function publishTopic(topic, obj, keepalive){
+        obj.v = 2; obj.from = clientId; obj.ts = Date.now();
+        try{
+          return fetch(ntfyServer() + "/" + topic, {
+            method:"POST",
+            headers:{ "Content-Type":"text/plain;charset=UTF-8" },
+            body: JSON.stringify(obj),
+            keepalive: !!keepalive
+          }).then(function(r){ return !!(r && r.ok); }).catch(function(){ return false; });
+        }catch(e){ return Promise.resolve(false); }
+      }
+      function pubPlaza(obj, keepalive){ obj.kind = "plaza"; return publishTopic(PLAZA_TOPIC, obj, keepalive); }
+      function pubRoom(obj){
+        if(!S.roomCode) return Promise.resolve(false);
+        obj.kind = "room"; obj.room = S.roomCode;
+        if(!obj.name) obj.name = myDisplayName();
+        return publishTopic(roomTopic(S.roomCode), obj, obj.t === "bye");
+      }
       function setConnState(prefix, kind, title, text){
         var box = $(prefix + "-state"), t = $(prefix + "-state-title"), x = $(prefix + "-state-text");
         if(box) box.className = "conn-state " + kind;
         if(t && title) t.textContent = title;
         if(x && text) x.textContent = text;
       }
-      function clearConnectWatchdog(){ if(connectTimer){ clearTimeout(connectTimer); connectTimer = null; } }
       function showRetry(role){
         if(role === "host"){ var b = $("btn-retry-create"); if(b) b.style.display = "block"; }
         else { var b2 = $("btn-retry-join"); if(b2) b2.style.display = "block"; var wt = $("join-wait-text"); if(wt) wt.textContent = "No se logró conectar"; }
       }
-      function startConnectWatchdog(role, ms){
-        clearConnectWatchdog();
-        connectTimer = setTimeout(function(){
-          if(!pc) return;
-          var st = pc.iceConnectionState;
-          if(st === "connected" || st === "completed") return;
-          if(dc && dc.readyState === "open") return;
-          if(role === "host"){
-            setConnState("create", "bad", "No se pudo conectar a tiempo", "Pasaron " + Math.round(ms/1000) + " segundos sin abrir el canal. Revisen que ambos teléfonos tengan internet y que tu rival haya abierto tu enlace y te haya devuelto el suyo; si no, reintenten con un reto nuevo.");
-            var cc = $("create-conn"); cc.textContent = "La conexión no se abrió a tiempo. Pulsa «Reintentar» para crear un reto nuevo con rutas frescas."; cc.className = "conn bad";
-            $("wait-text").textContent = "La conexión falló";
-          } else {
-            setConnState("join", "bad", "No se pudo conectar a tiempo", "El retador debe tocar tu enlace de respuesta para conectar. Si ya lo hizo, revisen que los dos teléfonos tengan internet y reintenten, el retador con un reto nuevo.");
-            var jc = $("join-conn"); jc.textContent = "La conexión no se abrió a tiempo. Pulsa «Reintentar» y pide un enlace de invitación nuevo."; jc.className = "conn bad";
-          }
-          showRetry(role);
-        }, ms);
+      function subscribeTopic(topic, sinceSec, onMsg, onOpen, onFail){
+        var es = null, opened = false, failed = false;
+        var failTimer = setTimeout(function(){
+          if(!opened && !failed){ failed = true; try{ es && es.close(); }catch(e){} if(onFail) onFail(); }
+        }, 8000);
+        try{
+          es = new EventSource(ntfyServer() + "/" + topic + "/sse?since=" + sinceSec);
+        }catch(e){ clearTimeout(failTimer); if(onFail) onFail(); return null; }
+        es.onopen = function(){ opened = true; clearTimeout(failTimer); if(onOpen) onOpen(); };
+        es.onmessage = function(ev){
+          var data = null;
+          try{ data = JSON.parse(ev.data); }catch(e){ return; }
+          if(!data || data.event !== "message" || !data.message) return;
+          if(data.id){ if(seenMsgIds[data.id]) return; seenMsgIds[data.id] = 1; }
+          var msg = null;
+          try{ msg = JSON.parse(data.message); }catch(e){ return; }
+          if(!msg || typeof msg !== "object" || msg.from === clientId) return;
+          msg._topic = data.topic;
+          if(onMsg) onMsg(msg);
+        };
+        es.onerror = function(){
+          if(!opened && !failed){ failed = true; clearTimeout(failTimer); try{ es.close(); }catch(e){} if(onFail) onFail(); }
+          /* Si ya abrió, EventSource reintenta solo. */
+        };
+        return es;
       }
-      function wireIceState(role){
-        if(!pc) return;
-        collectedCandidates = [];
-        pc.onicecandidate = function(ev){
-          if(ev && ev.candidate){
-            if(ev.candidate.type) iceTypesSeen[ev.candidate.type] = true;
-            if(ev.candidate.candidate) collectedCandidates.push(ev.candidate.candidate);
-          }
-        };
-        pc.oniceconnectionstatechange = function(){
-          if(!pc) return;
-          var st = pc.iceConnectionState;
-          var prefix = role === "host" ? "create" : "join";
-          var connEl = $(prefix + "-conn");
-          if(st === "checking"){
-            setConnState(prefix, "searching", "Buscando ruta entre los dos teléfonos…", "Probando las rutas por internet entre ambos teléfonos, estén en la red que estén. Esto puede tardar unos segundos.");
-          } else if(st === "connected" || st === "completed"){
-            clearConnectWatchdog();
-            setConnState(prefix, "ok", "¡Conectado!", "El canal entre los dos teléfonos está abierto. La partida empieza en un momento.");
-            if(connEl){ connEl.textContent = "¡Conexión establecida entre los dos teléfonos!"; connEl.className = "conn ok"; }
-          } else if(st === "disconnected"){
-            setConnState(prefix, "searching", "Conexión inestable…", "Se interrumpió el canal un momento; el navegador intenta recuperarlo solo.");
-            if(S.screen === "game") toast("Se perdió momentáneamente la conexión con tu rival");
-          } else if(st === "failed"){
-            clearConnectWatchdog();
-            setConnState(prefix, "bad", "La conexión falló", "Ninguna ruta por internet funcionó entre los dos teléfonos. Revisen que ambos tengan acceso a internet y creen un reto nuevo.");
-            if(connEl){ connEl.textContent = "La conexión falló. Confirmen que los dos teléfonos tienen internet y reintenten con un reto nuevo."; connEl.className = "conn bad"; }
-            showRetry(role);
-          }
-        };
-        pc.onconnectionstatechange = function(){
-          if(!pc) return;
-          if(pc.connectionState === "failed"){
-            var prefix2 = role === "host" ? "create" : "join";
-            setConnState(prefix2, "bad", "La conexión falló", "No se pudo mantener la conexión entre los teléfonos. Reintenten con un reto nuevo.");
-            showRetry(role);
-          }
-        };
+      function switchNtfyServer(){
+        if(switchingServer || ntfyIndex >= NTFY_SERVERS.length - 1) return false;
+        switchingServer = true;
+        ntfyIndex++;
+        try{ plazaES && plazaES.close(); }catch(e){}
+        try{ roomES && roomES.close(); }catch(e){}
+        plazaES = null; roomES = null;
+        setTimeout(function(){ switchingServer = false; }, 3000);
+        startPlaza(true);
+        if(S.roomCode) subscribeRoom();
+        publishPresence(false);
+        announceChallenge();
+        if(S.role === "guest" && S.phase === "joining") sendHello();
+        return true;
       }
-
-      function pubRoom(obj){
-        if(dc && dc.readyState === "open"){ try{ dc.send(JSON.stringify(obj)); }catch(e){} }
+      function startPlaza(force){
+        if(plazaES && !force) return;
+        try{ plazaES && plazaES.close(); }catch(e){}
+        plazaES = subscribeTopic(PLAZA_TOPIC, Math.floor(Date.now()/1000) - 120,
+          handlePlazaMsg,
+          function(){ publishPresence(false); },
+          function(){ switchNtfyServer(); });
+      }
+      function handlePlazaMsg(msg){
+        if(!msg || msg.kind !== "plaza" || !msg.from) return;
+        var fresh = msg.ts && (Date.now() - msg.ts < 45000);
+        if(msg.t === "presence"){
+          if(msg.offline){ delete remotePeople[msg.from]; renderPeople(); return; }
+          if(!fresh) return;
+          var k = PERSON_STATUS[msg.status] ? msg.status : "online";
+          remotePeople[msg.from] = { n: cleanName(msg.name) || "Jugador",
+            st:{ k:k, tag: String(msg.tag || "Está en línea en la plataforma").slice(0,80) }, ts: msg.ts };
+          renderPeople();
+        } else if(msg.t === "challenge"){
+          if(!fresh || !validRoomCode(msg.room) || !FORMATS[msg.format]) return;
+          remoteChallenges[msg.room] = { room: msg.room, name: cleanName(msg.name) || "Jugador",
+            format: msg.format, target: cleanName(msg.target || ""), hostId: msg.from, ts: msg.ts };
+          renderLobby();
+        } else if(msg.t === "challenge-close"){
+          if(msg.room && remoteChallenges[msg.room]){ delete remoteChallenges[msg.room]; renderLobby(); }
+        }
+      }
+      function publishPresence(offline){
+        var name = (S.myName || "").trim();
+        if(!name && !offline) return Promise.resolve(false);
+        var st = currentMyStatus();
+        return pubPlaza({ t:"presence", name: name, status: st.k, tag: st.tag, offline: !!offline }, !!offline);
+      }
+      function pruneRemote(){
+        var now = Date.now(), changed = false;
+        Object.keys(remotePeople).forEach(function(id){
+          if(now - remotePeople[id].ts > 45000){ delete remotePeople[id]; changed = true; }
+        });
+        Object.keys(remoteChallenges).forEach(function(room){
+          if(now - remoteChallenges[room].ts > 45000){ delete remoteChallenges[room]; changed = true; }
+        });
+        if(changed){ renderPeople(); renderLobby(); }
+      }
+      function startPresenceLoop(){
+        if(presenceTimer) return;
+        presenceTimer = setInterval(function(){ publishPresence(false); pruneRemote(); }, 15000);
+      }
+      function announceChallenge(){
+        if(S.role !== "host" || S.phase !== "waiting-rival" || S.visibility !== "public" || !S.roomCode) return;
+        pubPlaza({ t:"challenge", room:S.roomCode, name:myDisplayName(), format:S.format, target:directedTarget || "" });
+      }
+      function startChallengeAnnounce(){
+        announceChallenge();
+        if(challengeTimer) clearInterval(challengeTimer);
+        challengeTimer = setInterval(announceChallenge, 15000);
+      }
+      function closeChallengeAnnounce(){
+        if(challengeTimer){ clearInterval(challengeTimer); challengeTimer = null; }
+        if(S.roomCode && S.visibility === "public") pubPlaza({ t:"challenge-close", room:S.roomCode }, true);
+      }
+      function subscribeRoom(){
+        try{ roomES && roomES.close(); }catch(e){}
+        if(!S.roomCode) return;
+        roomES = subscribeTopic(roomTopic(S.roomCode), Math.floor(Date.now()/1000) - 10,
+          function(msg){
+            if(msg.kind !== "room" || msg.room !== S.roomCode) return;
+            if(onRoomMsg) onRoomMsg(msg);
+          },
+          function(){
+            if(S.role === "host" && S.phase === "waiting-rival") pubRoom({ t:"room-open", format:S.format });
+            if(S.role === "guest" && S.phase === "joining") sendHello();
+          },
+          function(){ switchNtfyServer(); });
+      }
+      function sendHello(){
+        if(S.role !== "guest" || S.phase !== "joining") return;
+        pubRoom({ t:"hello", name:myDisplayName() });
+      }
+      function clearLiveTimers(){
+        if(commitTimer){ clearInterval(commitTimer); commitTimer = null; }
+        if(revealTimer){ clearInterval(revealTimer); revealTimer = null; }
       }
       function destroyPeer(){
-        clearConnectWatchdog();
-        try{ if(dc) dc.close(); }catch(e){}
-        try{ if(pc) pc.close(); }catch(e){}
-        dc = null; pc = null; iceTypesSeen = {}; collectedCandidates = [];
+        clearLiveTimers();
+        if(helloTimer){ clearInterval(helloTimer); helloTimer = null; }
+        try{ roomES && roomES.close(); }catch(e){}
+        roomES = null;
       }
-      function wireChannel(ch){
-        dc = ch;
-        dc.onmessage = function(ev){
-          var msg = null;
-          try{ msg = JSON.parse(ev.data); }catch(e){ return; }
-          if(!msg || typeof msg !== "object") return;
-          if(onRoomMsg) onRoomMsg(msg);
-        };
-        dc.onclose = function(){
-          if(S.mode === "live" && (S.screen === "game" || S.phase === "matched")){
-            teardownLive(); show("home"); startLobby();
-            toast((S.oppName || "Tu rival") + " salió de la partida");
-          }
-        };
-        dc.onopen = function(){
-          clearConnectWatchdog();
-          if(S.mode !== "live") return;
-          if(S.role === "guest" && S.phase === "joining"){
-            setConnState("join", "ok", "¡Conectado!", "Canal abierto con el retador. Entrando a la partida…");
-            var jc = $("join-conn");
-            jc.textContent = "¡Canal abierto! Saludando al retador…"; jc.className = "conn ok";
-            var sendHello = function(){ pubRoom({ t:"hello", name:myDisplayName() }); };
-            sendHello(); setTimeout(sendHello, 700); setTimeout(sendHello, 1600);
-          }
-          if(S.role === "host"){
-            setConnState("create", "ok", "¡Conectado!", "Canal abierto con tu rival. Entrando a la partida…");
-            var cc = $("create-conn");
-            if(S.phase === "waiting-rival"){
-              cc.textContent = "¡Canal abierto con tu rival! Entrando a la partida…"; cc.className = "conn ok";
-            }
-          }
-        };
-      }
-      function newPeerConnection(){
-        // Con STUN/TURN: alcanza para conectar dos teléfonos desde
-        // cualquier red y cualquier lugar, solo con acceso a internet.
-        return new RTCPeerConnection({ iceServers: ICE_SERVERS, iceCandidatePoolSize: 10 });
-      }
-      function waitIceComplete(p){
-        // STRICT non-trickle wait: resolve ONLY when gathering is complete.
-        // The verified bug was encoding the SDP before gathering finished:
-        // the codes carried ZERO a=candidate lines (trickle with no later
-        // channel to send late candidates), so neither peer had any route
-        // to the other — not even on the same machine. No early exits here:
-        // neither a "has srflx" shortcut nor a short timer may cut this off.
-        // A long 15 s ceiling only guards a browser that never completes;
-        // buildFinalLocalDescription then injects the candidates collected
-        // via onicecandidate by hand, and refuses to emit a codeless SDP.
-        return new Promise(function(resolve){
-          if(p.iceGatheringState === "complete"){ resolve(); return; }
-          var done = false;
-          function finish(){ if(!done){ done = true; resolve(); } }
-          p.addEventListener("icegatheringstatechange", function(){
-            if(p.iceGatheringState === "complete") finish();
-          });
-          p.addEventListener("icecandidate", function(ev){
-            // null candidate = end-of-candidates for this peer; if the
-            // gathering state has also settled, we can proceed.
-            if(!ev.candidate && p.iceGatheringState === "complete") finish();
-          });
-          setTimeout(finish, 15000);
-        });
-      }
-      function buildFinalLocalDescription(p){
-        return waitIceComplete(p).then(function(){
-          var desc = p.localDescription;
-          if(!desc || !desc.sdp) throw new Error("El navegador no entregó la descripción de conexión.");
-          var sdp = desc.sdp;
-          var hasCandidates = /(^|\r\n)a=candidate:/.test(sdp);
-          if(!hasCandidates && collectedCandidates.length){
-            // localDescription snapshot carried no trickled candidates:
-            // inject every collected candidate by hand into the media
-            // section so the code actually contains reachable routes.
-            var inject = "";
-            var seen = {};
-            collectedCandidates.forEach(function(c){
-              if(seen[c]) return; seen[c] = true;
-              inject += "a=" + c + "\r\n";
-            });
-            inject += "a=end-of-candidates\r\n";
-            // Insert before the end / after the m= section lines: appending
-            // at the end of the (single datachannel) media section is valid.
-            if(!/\r\n$/.test(sdp)) sdp += "\r\n";
-            sdp += inject;
-            hasCandidates = true;
-          }
-          if(!hasCandidates){
-            throw new Error("No se encontró ninguna ruta de conexión (sin candidatos ICE). Revisa que este teléfono tenga acceso a internet y vuelve a intentarlo.");
-          }
-          // Non-trickle signalling: the full candidate list travels inside
-          // this SDP, so remove the trickle flag — otherwise the other peer
-          // may wait for candidates that will never be sent afterwards.
-          sdp = sdp.replace(/a=ice-options:trickle\r?\n/g, "");
-          return { type: desc.type, sdp: sdp };
-        });
-      }
-      function bytesToB64url(bytes){
-        var bin = "", i, chunk = 0x8000;
-        for(i = 0; i < bytes.length; i += chunk){
-          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-        }
-        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-      }
-      function b64urlToBytes(str){
-        var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
-        while(b64.length % 4) b64 += "=";
-        var bin = atob(b64), out = new Uint8Array(bin.length);
-        for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-        return out;
-      }
-      function streamSupported(name){
-        return typeof window[name] !== "undefined";
-      }
-      async function pipeThrough(bytes, stream){
-        var res = await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer();
-        return new Uint8Array(res);
-      }
-      async function encodeSignal(desc, extra){
-        var payloadObj = { t: desc.type, s: desc.sdp };
-        if(extra){ if(extra.n) payloadObj.n = extra.n; if(extra.f) payloadObj.f = extra.f; }
-        var payload = JSON.stringify(payloadObj);
-        var bytes = new TextEncoder().encode(payload);
-        if(streamSupported("CompressionStream")){
-          try{
-            var packed = await pipeThrough(bytes, new CompressionStream("gzip"));
-            if(packed.length < bytes.length) return "RPSZ1." + bytesToB64url(packed);
-          }catch(e){}
-        }
-        return "RPSW1." + bytesToB64url(bytes);
-      }
-      function extractToken(text){
-        // WhatsApp puede partir el código con saltos de línea o espacios:
-        // se quita todo el espacio en blanco antes de buscar el código.
-        var cleaned = String(text || "").replace(/\s+/g, "");
-        var m = cleaned.match(/RPS[WZ]1\.[A-Za-z0-9\-_]+/);
-        return m ? m[0] : null;
-      }
-      /* -------- enlaces de invitación / respuesta --------
-         El token de conexión viaja dentro del propio enlace
-         (#reto=… para la invitación, #resp=… para la respuesta):
-         el rival solo toca el enlace y el reto se carga solo,
-         sin copiar ni pegar códigos largos. */
-      function buildLink(kind, token){
-        return location.href.split("#")[0] + "#" + kind + "=" + token;
+      /* -------- enlace de invitación: código de sala, sin ICE -------- */
+      function buildInviteLink(invite){
+        var q = new URLSearchParams();
+        q.set("sala", invite.room); q.set("f", invite.format);
+        q.set("n", invite.name); q.set("v", invite.visibility || "private");
+        if(invite.target) q.set("d", invite.target);
+        return location.href.split("#")[0] + "#" + q.toString();
       }
       function parseHash(){
-        var h = location.hash || "", out = {}, m;
-        m = h.match(/reto=(RPS[WZ]1\.[A-Za-z0-9\-_]+)/); if(m) out.reto = m[1];
-        m = h.match(/resp=(RPS[WZ]1\.[A-Za-z0-9\-_]+)/); if(m) out.resp = m[1];
-        return out;
-      }
-      function validateLinkToken(token, kindLabel){
-        if(!token) return "Este enlace no trae los datos del " + kindLabel + ". Pide que te lo envíen de nuevo, completo.";
-        if(token.length < 120) return "El enlace parece cortado: trae " + token.length + " caracteres y uno completo es mucho más largo. Pide que te lo envíen de nuevo, sin recortarlo.";
-        return null;
-      }
-      function waLink(text){ return "https://wa.me/?text=" + encodeURIComponent(text); }
-      async function decodeSignal(text, expectType){
-        var token = extractToken(text);
-        if(!token) throw new Error("El enlace no trae un código válido de conexión.");
-        if(token.length < 120) throw new Error("El enlace parece cortado (muy corto). Pide que te lo envíen completo de nuevo.");
-        var compressed = token.charAt(3) === "Z";
-        var bytes = b64urlToBytes(token.slice(6));
-        if(compressed){
-          if(!streamSupported("DecompressionStream")) throw new Error("Este navegador no puede leer códigos comprimidos.");
-          bytes = await pipeThrough(bytes, new DecompressionStream("gzip"));
-        }
-        var obj = JSON.parse(new TextDecoder().decode(bytes));
-        if(!obj || !obj.s || (expectType && obj.t !== expectType)){
-          throw new Error("El enlace no es del tipo esperado (" + (expectType === "offer" ? "invitación" : "respuesta") + ").");
-        }
-        if(!/(^|\r\n)a=candidate:/.test(obj.s)){
-          throw new Error("Este enlace no trae ninguna ruta de conexión (fue generado sin terminar de recopilar rutas, como en una versión anterior). Pide que la otra persona cree un reto nuevo con esta versión actualizada y te envíe un enlace nuevo.");
-        }
-        return { type: obj.t, sdp: obj.s, name: obj.n || "", format: obj.f || "" };
-      }
-      /* Lee solo los datos visibles del reto (quién reta y formato) sin conectar nada */
-      async function peekInviteMeta(token){
+        var h = location.hash || "";
+        if(/reto=RPS[WZ]1\.|resp=RPS[WZ]1\./.test(h)) return { legacy:true };
         try{
-          var t = extractToken(token); if(!t) return {};
-          var compressed = t.charAt(3) === "Z";
-          var bytes = b64urlToBytes(t.slice(6));
-          if(compressed){
-            if(!streamSupported("DecompressionStream")) return {};
-            bytes = await pipeThrough(bytes, new DecompressionStream("gzip"));
-          }
-          var obj = JSON.parse(new TextDecoder().decode(bytes));
-          return { name: obj.n || "", format: obj.f || "" };
+          var q = new URLSearchParams(h.replace(/^#/, ""));
+          var room = q.get("sala");
+          if(!room) return {};
+          return { invite:{ room: room, format: FORMATS[q.get("f")] ? q.get("f") : "bo3",
+            name: cleanName(q.get("n") || ""), visibility: q.get("v") === "public" ? "public" : "private",
+            target: cleanName(q.get("d") || "") } };
         }catch(e){ return {}; }
       }
+      function waLink(text){ return "https://wa.me/?text=" + encodeURIComponent(text); }
 
-      /* -------- plataforma: nombre al entrar, retos publicados y personas dentro -------- */
-      var pendingInviteToken = null;
-      var pendingInviteMeta = {};
+      /* -------- plataforma: presencia y retos sincronizados por la plaza -------- */
+      var pendingInvite = null;
       var directedTarget = "";
-      function startLobby(){ renderLobby(); }
-      function stopLobby(){}
+      function startLobby(){ startPlaza(false); startPresenceLoop(); renderLobby(); }
+      function stopLobby(){ /* la plaza sigue activa para presencia */ }
       function renderLobby(){
         var box = $("lobby-list"); if(!box) return;
         box.innerHTML = "";
         var any = false;
-        if(pendingInviteToken){
+        if(pendingInvite && validRoomCode(pendingInvite.room)){
           any = true;
           var inv = document.createElement("div"); inv.className = "lobby-item";
           var invInfo = document.createElement("div");
           var invWho = document.createElement("div"); invWho.className = "who";
-          invWho.textContent = (pendingInviteMeta && pendingInviteMeta.name) ? pendingInviteMeta.name : "Reto que te enviaron";
+          invWho.textContent = pendingInvite.name || "Reto que te enviaron";
           var invMeta = document.createElement("div"); invMeta.className = "meta";
-          invMeta.textContent = "Piedra, papel o tijeras" + ((pendingInviteMeta && pendingInviteMeta.format && FORMATS[pendingInviteMeta.format]) ? " · " + FORMATS[pendingInviteMeta.format].label : "") + " · Te está esperando en la plataforma";
+          invMeta.textContent = "Piedra, papel o tijeras · " + FORMATS[pendingInvite.format].label + " · Te está esperando";
           invInfo.appendChild(invWho); invInfo.appendChild(invMeta);
           var invBtn = document.createElement("button"); invBtn.type = "button"; invBtn.textContent = "Ver el reto";
-          invBtn.addEventListener("click", function(){ showInviteDecision(pendingInviteToken); });
+          invBtn.addEventListener("click", function(){ showInviteDecision(pendingInvite); });
           inv.appendChild(invInfo); inv.appendChild(invBtn);
           box.appendChild(inv);
         }
-        (window.__lobbyChallenges || []).forEach(function(c){
-          any = true;
-          var item = document.createElement("div"); item.className = "lobby-item";
-          var info = document.createElement("div");
-          var who = document.createElement("div"); who.className = "who"; who.textContent = c.name;
-          var meta = document.createElement("div"); meta.className = "meta";
-          meta.textContent = "Piedra, papel o tijeras · " + FORMATS[c.format].label + (c.target ? " · Reto para " + c.target : " · Abierto para cualquiera en la plataforma");
-          info.appendChild(who); info.appendChild(meta);
-          var btn = document.createElement("button"); btn.type = "button";
-          if(c.mine){ btn.textContent = "Tu reto · esperando rival"; btn.disabled = true; btn.style.opacity = ".65"; }
-          else {
-            btn.textContent = "Aceptar reto";
-            btn.addEventListener("click", function(){ if(c.token) showInviteDecision(c.token); });
-          }
-          item.appendChild(info); item.appendChild(btn);
-          box.appendChild(item);
-        });
+        Object.keys(remoteChallenges).map(function(k){ return remoteChallenges[k]; })
+          .sort(function(a,b){ return b.ts - a.ts; })
+          .forEach(function(c){
+            if(pendingInvite && pendingInvite.room === c.room) return;
+            any = true;
+            var item = document.createElement("div"); item.className = "lobby-item";
+            var info = document.createElement("div");
+            var who = document.createElement("div"); who.className = "who"; who.textContent = c.name;
+            var meta = document.createElement("div"); meta.className = "meta";
+            meta.textContent = "Piedra, papel o tijeras · " + FORMATS[c.format].label + (c.target ? " · Reto para " + c.target : " · Abierto para cualquiera");
+            info.appendChild(who); info.appendChild(meta);
+            var btn = document.createElement("button"); btn.type = "button";
+            if(c.hostId === clientId){ btn.textContent = "Tu reto · esperando rival"; btn.disabled = true; btn.style.opacity = ".65"; }
+            else {
+              btn.textContent = "Aceptar reto";
+              btn.addEventListener("click", function(){
+                showInviteDecision({ room:c.room, format:c.format, name:c.name, visibility:"public", target:c.target || "" });
+              });
+            }
+            item.appendChild(info); item.appendChild(btn);
+            box.appendChild(item);
+          });
         if(!any){
-          box.innerHTML = '<p class="lobby-empty">Todavía no hay retos publicados en esta sesión. Publica el tuyo con visibilidad «Público» y aparecerá en esta lista de esta sesión; para retar a otra persona, envíale tu enlace de invitación.</p>';
+          box.innerHTML = '<p class="lobby-empty">Todavía no hay retos públicos esperando rival. Crea uno público o envía tu enlace de invitación.</p>';
         }
         renderPeople();
       }
-      /* Estado de cada persona en línea: símbolo de color + etiqueta.
-         Libre (verde) · Jugando (azul) · Por jugar (ámbar) ·
-         Reto pendiente (rosado) · Con reto generado (violeta) */
       var PERSON_STATUS = {
         free:{ chip:"LIBRE" },
         online:{ chip:"EN LÍNEA" },
@@ -1109,9 +1038,7 @@
         if(S.mode === "live" && S.role === "host" && S.phase === "waiting-rival") return { k:"created", tag:"Tu reto ya está generado y esperando rival" };
         if(S.mode === "live" && S.phase === "matched") return { k:"about", tag:"Reto aceptado: la partida está por empezar" };
         if(S.mode === "live" && S.role === "guest" && S.phase === "joining") return { k:"about", tag:"Aceptaste un reto: conectando para jugar" };
-        if(pendingInviteToken) return { k:"pending", tag:"Tienes un reto por responder" };
-        var mine = (window.__lobbyChallenges || []).some(function(c){ return c.mine; });
-        if(mine) return { k:"created", tag:"Tienes un reto publicado en la plataforma" };
+        if(pendingInvite) return { k:"pending", tag:"Tienes un reto por responder" };
         return { k:"free", tag:"En línea y libre: te pueden retar" };
       }
       function buildPersonRow(p){
@@ -1133,26 +1060,24 @@
       function renderPeople(){
         var box = $("people-list"); if(!box) return;
         box.innerHTML = "";
-        /* Solo cuentan como EN LÍNEA las personas con presencia conocida
-           en esta sesión: tú, y quien te envió un reto por enlace (esa
-           persona ya generó su reto: su estado es RETO GENERADO; el
-           RETO PENDIENTE lo tiene quien debe responder). */
         var names = [];
         if((S.myName || "").trim()) names.push({ n:(S.myName || "").trim(), st:currentMyStatus() });
-        if(pendingInviteMeta && pendingInviteMeta.name && pendingInviteMeta.name !== (S.myName || "").trim()) names.push({ n:pendingInviteMeta.name, st: pendingInviteToken ? { k:"created", tag:"Te generó un reto y espera tu respuesta" } : { k:"online", tag:"Está en línea en la plataforma" } });
+        Object.keys(remotePeople).forEach(function(id){
+          var p = remotePeople[id];
+          if(Date.now() - p.ts <= 45000) names.push(p);
+        });
         var countEl = $("online-count");
         if(countEl) countEl.textContent = String(names.length);
         if(!names.length){
-          box.innerHTML = '<p class="lobby-empty">En esta sesión: al entrar con tu nombre, apareces aquí como persona dentro de la plataforma.</p>';
+          box.innerHTML = '<p class="lobby-empty">Entra con tu nombre para aparecer aquí y ver a las demás personas en línea.</p>';
         } else {
           names.forEach(function(p){ box.appendChild(buildPersonRow(p)); });
         }
-        /* La persona a la que quieres retar todavía NO está en línea:
-           va en un apartado propio y no suma al contador de en línea. */
         var tBox = $("invite-target-box"), tList = $("invite-target");
         if(tBox && tList){
           tList.innerHTML = "";
-          if(directedTarget && directedTarget !== (S.myName || "").trim()){
+          var alreadyOnline = names.some(function(p){ return p.n === directedTarget; });
+          if(directedTarget && directedTarget !== (S.myName || "").trim() && !alreadyOnline){
             tBox.style.display = "block";
             tList.appendChild(buildPersonRow({ n:directedTarget, st:{ k:"invited", tag:"Aún no entra a la plataforma: le enviarás tu enlace de invitación" } }));
           } else {
@@ -1170,6 +1095,7 @@
       }
       function startMatch(mode){
         S.mode = mode; resetMatch();
+        publishPresence(false);
         if(mode === "cpu") S.oppName = "La máquina";
         if(mode === "local") S.oppName = "Jugador 2";
         show("game");
@@ -1231,6 +1157,7 @@
 
       function beginPickPhase(){
         S.phase = "picking";
+        clearLiveTimers();
         S.myPick = null; S.oppPick = null;
         S.myReady = false; S.oppReady = false;
         commitSent = false; revealSent = false; oppCommit = null; oppReveal = null; oppNonce = null; revealVerifying = false;
@@ -1400,7 +1327,7 @@
         if(S.mode === "live"){
           if(S.myReady) return;
           S.myReady = true;
-          pubRoom({ t:"ready", turn:S.turn });
+          pubRoom({ t:"ready", turn:S.turn, epoch:S.matchEpoch });
           $("btn-next-round").textContent = "Esperando a tu rival…";
           $("btn-next-round").disabled = true;
           if(S.oppReady) proceedNextRound();
@@ -1419,7 +1346,7 @@
         if(S.mode === "live"){
           if(S.myRematch) return;
           S.myRematch = true;
-          pubRoom({ t:"rematch" });
+          pubRoom({ t:"rematch", epoch:S.matchEpoch });
           $("btn-rematch").textContent = "Esperando a tu rival…";
           $("btn-rematch").disabled = true;
           $("rematch-conn").textContent = "Tu rival también debe tocar «Revancha».";
@@ -1429,6 +1356,7 @@
         }
       });
       function doRematch(){
+        S.matchEpoch++;
         $("btn-rematch").disabled = false;
         $("btn-rematch").textContent = S.mode === "live" ? "Pedir revancha" : "Revancha";
         $("rematch-conn").textContent = "";
@@ -1454,7 +1382,13 @@
         S._nonce = nonce;
         sha256(move + "|" + nonce + "|" + S.turn).then(function(h){
           S._myHash = h; commitSent = true;
-          pubRoom({ t:"commit", turn:S.turn, hash:h });
+          var turnAtCommit = S.turn;
+          pubRoom({ t:"commit", turn:turnAtCommit, hash:h });
+          if(commitTimer) clearInterval(commitTimer);
+          commitTimer = setInterval(function(){
+            if(revealSent || S.turn !== turnAtCommit || S.phase === "roundEnd" || S.finished){ clearInterval(commitTimer); commitTimer = null; return; }
+            pubRoom({ t:"commit", turn:turnAtCommit, hash:h });
+          }, 4000);
           maybeReveal();
         });
       }
@@ -1462,7 +1396,14 @@
         if(S.mode !== "live" || revealSent) return;
         if(S.myPick && oppCommit){
           revealSent = true;
-          pubRoom({ t:"reveal", turn:S.turn, move:S.myPick, nonce:S._nonce });
+          if(commitTimer){ clearInterval(commitTimer); commitTimer = null; }
+          var turnAtReveal = S.turn, moveAtReveal = S.myPick, nonceAtReveal = S._nonce;
+          pubRoom({ t:"reveal", turn:turnAtReveal, move:moveAtReveal, nonce:nonceAtReveal });
+          if(revealTimer) clearInterval(revealTimer);
+          revealTimer = setInterval(function(){
+            if(oppReveal || S.turn !== turnAtReveal || S.phase === "roundEnd" || S.finished){ clearInterval(revealTimer); revealTimer = null; return; }
+            pubRoom({ t:"reveal", turn:turnAtReveal, move:moveAtReveal, nonce:nonceAtReveal });
+          }, 4000);
           maybeFinishReveal();
         }
       }
@@ -1492,38 +1433,71 @@
       }
 
       function handleRoomMsg(msg){
-        if(S.mode !== "live") return;
+        if(S.mode !== "live" || !msg.t) return;
         switch(msg.t){
           case "hello":
             if(S.role === "host" && S.phase === "waiting-rival"){
-              S.oppName = msg.name || "Rival";
+              S.oppId = msg.from;
+              S.oppName = cleanName(msg.name) || "Rival";
               S.phase = "matched";
-              var sendWelcome = function(){ pubRoom({ t:"welcome", name:myDisplayName(), format:S.format }); };
-              sendWelcome(); setTimeout(sendWelcome, 600);
+              closeChallengeAnnounce();
+              var sendWelcome = function(){ pubRoom({ t:"welcome", to:S.oppId, name:myDisplayName(), format:S.format }); };
+              sendWelcome(); setTimeout(sendWelcome, 600); setTimeout(sendWelcome, 1600);
               $("wait-text").textContent = "¡" + S.oppName + " aceptó tu reto!";
-              $("create-conn").textContent = "Entrando a la partida…";
-              $("create-conn").className = "conn ok";
-              setTimeout(function(){ startMatch("live"); }, 1500);
-            } else if(S.role === "host" && S.oppName){
-              pubRoom({ t:"welcome", name:myDisplayName(), format:S.format });
+              setConnState("create", "ok", "¡Rival conectado!", S.oppName + " aceptó tu reto. Entrando a la partida…");
+              var cc = $("create-conn"); cc.textContent = "Entrando a la partida…"; cc.className = "conn ok";
+              publishPresence(false);
+              setTimeout(function(){ if(S.phase === "matched") startMatch("live"); }, 900);
+            } else if(S.role === "host" && S.oppId && msg.from === S.oppId){
+              pubRoom({ t:"welcome", to:S.oppId, name:myDisplayName(), format:S.format });
+            } else if(S.role === "host" && S.oppId && msg.from !== S.oppId){
+              pubRoom({ t:"room-full", to:msg.from, name:myDisplayName() });
             }
             break;
           case "welcome":
-            if(S.role === "guest" && S.phase === "joining"){
-              S.oppName = msg.name || "Rival";
-              if(msg.format && FORMATS[msg.format]) { S.format = msg.format; }
+            if(S.role === "guest" && S.phase === "joining" && (!msg.to || msg.to === clientId)){
+              S.oppId = msg.from;
+              S.oppName = cleanName(msg.name) || "Rival";
+              if(msg.format && FORMATS[msg.format]) S.format = msg.format;
               S.phase = "matched";
-              $("join-conn").textContent = "¡Conexión directa lograda! Entrando a la partida contra " + S.oppName + "…";
-              $("join-conn").className = "conn ok";
-              setTimeout(function(){ startMatch("live"); }, 900);
+              if(helloTimer){ clearInterval(helloTimer); helloTimer = null; }
+              setConnState("join", "ok", "¡Conectado!", "El retador respondió. Entrando a la partida contra " + S.oppName + "…");
+              var jc = $("join-conn"); jc.textContent = "¡Conectado! Entrando a la partida…"; jc.className = "conn ok";
+              $("join-wait-text").textContent = "¡Conectado!";
+              publishPresence(false);
+              setTimeout(function(){ if(S.phase === "matched") startMatch("live"); }, 700);
+            }
+            break;
+          case "room-full":
+            if(S.role === "guest" && S.phase === "joining" && msg.to === clientId){
+              if(helloTimer){ clearInterval(helloTimer); helloTimer = null; }
+              S.phase = "idle";
+              setConnState("join", "bad", "Este reto ya tiene rival", "Otra persona aceptó este reto primero. Pide un enlace nuevo o crea tu propio reto.");
+              var jc2 = $("join-conn"); jc2.textContent = "Este reto ya fue aceptado por otra persona."; jc2.className = "conn bad";
+              $("join-wait-text").textContent = "Reto ya ocupado";
+              showRetry("guest");
+            }
+            break;
+          case "room-open":
+            if(S.role === "guest" && S.phase === "joining") sendHello();
+            break;
+          case "reject":
+            if(S.role === "host" && S.phase === "waiting-rival"){
+              var who = cleanName(msg.name) || "Tu rival";
+              $("wait-text").textContent = who + " rechazó el reto. Puedes esperar a otra persona o cancelar.";
+              setConnState("create", "searching", "Reto rechazado", who + " no aceptó. Tu enlace sigue activo mientras mantengas esta pantalla abierta.");
+              toast(who + " rechazó tu reto");
             }
             break;
           case "commit":
+            if(S.oppId && msg.from !== S.oppId) break;
             if(msg.turn !== S.turn) break;
             oppCommit = msg.hash;
             if(S.phase === "waiting" || S.phase === "picking") maybeReveal();
+            maybeFinishReveal();
             break;
           case "reveal":
+            if(S.oppId && msg.from !== S.oppId) break;
             if(msg.turn !== S.turn) break;
             if(!MOVES[msg.move]) break;
             oppReveal = msg.move;
@@ -1531,209 +1505,97 @@
             maybeFinishReveal();
             break;
           case "ready":
+            if(S.oppId && msg.from !== S.oppId) break;
+            if(msg.epoch !== undefined && msg.epoch !== S.matchEpoch) break;
             S.oppReady = true;
             if(S.myReady && (S.phase === "roundEnd")) proceedNextRound();
             else if(S.phase === "roundEnd"){ setStatus("Tu rival está listo. Toca «Siguiente ronda» cuando quieras."); }
             break;
           case "rematch":
+            if(S.oppId && msg.from !== S.oppId) break;
+            if(msg.epoch !== undefined && msg.epoch !== S.matchEpoch) break;
             S.oppRematch = true;
             if(S.myRematch) doRematch();
             else if(S.finished){ $("rematch-conn").textContent = (S.oppName || "Tu rival") + " quiere revancha. Toca «Revancha» para aceptar."; }
             break;
           case "bye":
-            if(S.screen === "game" || S.phase === "matched"){
+            if(S.oppId && msg.from !== S.oppId) break;
+            if(S.screen === "game" || S.phase === "matched" || S.phase === "joining"){
+              var opp = S.oppName || "Tu rival";
               teardownLive();
               show("home"); startLobby();
-              toast((S.oppName || "Tu rival") + " salió de la partida");
+              toast(opp + " salió de la partida");
             }
             break;
         }
       }
 
       function teardownLive(){
-        stopLobby();
-        closeAnswerListener();
+        closeChallengeAnnounce();
         destroyPeer();
         S.mode = null; S.role = null; S.phase = "idle"; onRoomMsg = null;
-        renderPeople();
+        S.roomCode = ""; S.oppId = "";
+        renderPeople(); renderLobby(); publishPresence(false);
       }
 
-      /* -------- create room -------- */
+      /* -------- crear reto: el enlace se genera de inmediato -------- */
       var visibility = "private";
       $("vis-seg").addEventListener("click", function(ev){
         var b = ev.target.closest("button[data-vis]"); if(!b) return;
         visibility = b.getAttribute("data-vis");
         $("vis-seg").querySelectorAll("button").forEach(function(x){ x.classList.toggle("sel", x === b); });
       });
-      $("btn-create-room").addEventListener("click", async function(){
+      $("btn-copy-invite").addEventListener("click", function(){
+        var link = $("invite-link").value;
+        if(link) copyText(link, "Enlace de invitación copiado");
+      });
+      $("btn-create-room").addEventListener("click", function(){
         S.myName = $("inp-name").value;
+        if(!(S.myName || "").trim()){ toast("Primero escribe tu nombre"); $("inp-name").focus(); return; }
         S.visibility = visibility;
         S.role = "host"; S.mode = "live"; S.phase = "waiting-rival";
+        S.oppId = ""; S.oppName = ""; S.matchEpoch = 0;
+        S.roomCode = randomHex(32);
+        var invite = { room:S.roomCode, format:S.format, name:myDisplayName(),
+                       visibility:visibility, target:directedTarget || "" };
+        var link = buildInviteLink(invite);
         $("create-result").style.display = "block";
         $("btn-create-room").style.display = "none";
         $("btn-create-room").disabled = true;
-        $("wait-text").textContent = "Esperando la respuesta de tu rival";
-        $("invite-link").value = "";
-        answerApplied = false;
+        $("btn-retry-create").style.display = "none";
+        $("invite-link").value = link;
+        var wa = $("btn-wa-invite");
+        wa.href = waLink("¡Te reto en El Reto!" + (directedTarget ? " Hola, " + directedTarget + ":" : "") +
+          " " + myDisplayName() + " te espera: piedra, papel o tijeras en vivo, formato " + FORMATS[S.format].label +
+          ". Toca este enlace y decide si aceptas el reto: " + link);
+        wa.style.display = "";
+        $("btn-copy-invite").style.display = "";
+        $("wait-text").textContent = "Esperando que tu rival acepte el reto";
+        setConnState("create", "searching", "Reto creado: esperando a tu rival",
+          "Comparte tu enlace" + (visibility === "public" ? " o espera a que alguien lo acepte desde «Retos disponibles»" : "") +
+          ". Cuando tu rival acepte, la partida empezará aquí automáticamente.");
         var connEl = $("create-conn");
-        connEl.textContent = "Generando tu enlace de invitación…"; connEl.className = "conn mid";
+        connEl.textContent = "Tu enlace de invitación está listo. Envíalo y quédate en esta pantalla.";
+        connEl.className = "conn ok";
         onRoomMsg = handleRoomMsg;
-        destroyPeer();
-        if(typeof RTCPeerConnection === "undefined"){
-          connEl.textContent = "Este navegador no admite conexión directa WebRTC. Prueba con Chrome o Safari actualizados.";
-          connEl.className = "conn bad"; return;
-        }
-        $("btn-retry-create").style.display = "none";
-        setConnState("create", "searching", "Generando rutas de conexión…", "Recopilando las rutas por internet de este teléfono para que se conecte con tu rival desde cualquier red. Puede tardar unos segundos. Tu rival puede estar en cualquier lugar, solo necesita internet.");
-        try{
-          pc = newPeerConnection();
-          wireIceState("host");
-          wireChannel(pc.createDataChannel("rps"));
-          var offer = await pc.createOffer();
-          await pc.setLocalDescription(offer);
-          connEl.textContent = "Recopilando rutas de conexión hasta terminar (no cierres esta pantalla)…"; connEl.className = "conn mid";
-          var finalOffer = await buildFinalLocalDescription(pc);
-          var code = await encodeSignal(finalOffer, { n: myDisplayName(), f: S.format });
-          S.code = code;
-          var link = buildLink("reto", code);
-          $("invite-link").value = link;
-          $("btn-wa-invite").href = waLink("¡Te reto en El Reto!" + (directedTarget ? " Hola, " + directedTarget + ":" : "") + " " + myDisplayName() + " te espera: piedra, papel o tijeras en vivo, formato " + FORMATS[S.format].label + ". Toca este enlace para entrar a la plataforma: ahí ya está mi reto creado y tú decides si lo aceptas, lo rechazas o creas un reto nuevo: " + link);
-          listenForAnswerLink();
-          if(visibility === "public"){
-            window.__lobbyChallenges = (window.__lobbyChallenges || []).filter(function(c){ return !c.mine; });
-            window.__lobbyChallenges.push({ name:myDisplayName(), format:S.format, target:directedTarget || "", mine:true, token:code });
-            renderLobby();
-          }
-          var candCount = (finalOffer.sdp.match(/a=candidate:/g) || []).length;
-          var routes = [];
-          if(iceTypesSeen.host) routes.push("ruta local");
-          if(iceTypesSeen.srflx) routes.push("ruta pública por internet");
-          if(iceTypesSeen.relay) routes.push("relevo TURN para redes difíciles");
-          var routeNote = " Enlace verificado con " + candCount + " ruta(s) de conexión" + (routes.length ? " (" + routes.join(", ") + ")" : "") + ".";
-          setConnState("create", "searching", "Reto creado en la plataforma: esperando la decisión de tu rival", "Envía tu enlace de invitación por WhatsApp. Tu rival entrará a esta misma plataforma, verá tu reto y podrá aceptarlo, rechazarlo o crear uno nuevo. Si acepta y te envía su confirmación, tócala y aquí verás la conexión." + routeNote);
-          connEl.textContent = "Tu reto ya quedó creado y tu enlace de invitación está listo." + routeNote + " Envíalo por WhatsApp y quédate en esta pantalla.";
-          connEl.className = "conn ok";
-          renderPeople();
-        }catch(e){
-          connEl.textContent = "No se pudo generar la invitación: " + (e && e.message ? e.message : "revisa tu conexión y vuelve a intentarlo.");
-          connEl.className = "conn bad";
-          setConnState("create", "bad", "No se generó la invitación", (e && e.message) ? e.message : "Revisa tu conexión y vuelve a intentarlo.");
-          $("btn-retry-create").style.display = "block";
-        }
+        subscribeRoom();
+        pubRoom({ t:"room-open", format:S.format });
+        startChallengeAnnounce();
+        publishPresence(false);
+        renderLobby(); renderPeople();
       });
-      /* La respuesta vuelve también como enlace (#resp=…). Si se abre en
-         esta misma pestaña (la que espera), se aplica directo; si se abre
-         en una pestaña nueva del mismo navegador, esa pestaña la entrega
-         a esta por BroadcastChannel. Nadie pega nada. */
-      var answerApplied = false;
-      var bcHost = null;
-      async function applyAnswerToken(tokenText){
-        var connEl = $("create-conn");
-        if(!pc || S.role !== "host" || S.phase !== "waiting-rival" || answerApplied) return;
-        var invalid = validateLinkToken(extractToken(tokenText), "respuesta");
-        if(invalid){
-          connEl.textContent = "El enlace de respuesta llegó incompleto.";
-          connEl.className = "conn bad";
-          setConnState("create", "bad", "Enlace de respuesta incompleto", invalid);
-          return;
-        }
-        answerApplied = true;
-        $("btn-retry-create").style.display = "none";
-        setConnState("create", "searching", "Buscando a tu rival…", "Respuesta recibida por el enlace. Probando las rutas por internet entre los dos teléfonos, cada uno desde su propia red.");
-        connEl.textContent = "Conectando los dos teléfonos…"; connEl.className = "conn mid";
-        try{
-          var desc = await decodeSignal(tokenText, "answer");
-          await pc.setRemoteDescription(desc);
-          $("wait-text").textContent = "Conectando… la partida empieza en cuanto se abra el canal";
-          connEl.textContent = "Respuesta aceptada. Buscando ruta: si todo va bien, la partida empieza sola en unos segundos. Si a los 25 segundos no conecta, podrás reintentar.";
-          connEl.className = "conn ok";
-          startConnectWatchdog("host", 25000);
-        }catch(e){
-          answerApplied = false;
-          var msg = "Ese enlace de respuesta no se pudo leer: " + (e && e.message ? e.message : "revísalo") + " Pide a tu rival que abra tu enlace de nuevo y te envíe un enlace de respuesta nuevo.";
-          connEl.textContent = msg;
-          connEl.className = "conn bad";
-          setConnState("create", "bad", "Enlace de respuesta no válido", msg);
-        }
-      }
-      function listenForAnswerLink(){
-        if(typeof BroadcastChannel === "undefined") return;
-        closeAnswerListener();
-        try{
-          bcHost = new BroadcastChannel("reto-rps-signal");
-          bcHost.onmessage = function(ev){
-            var d = ev && ev.data;
-            if(!d || d.kind !== "answer" || !d.token) return;
-            try{ bcHost.postMessage({ kind:"ack" }); }catch(e){}
-            applyAnswerToken(d.token);
-          };
-        }catch(e){ bcHost = null; }
-      }
-      function closeAnswerListener(){
-        try{ if(bcHost) bcHost.close(); }catch(e){}
-        bcHost = null;
-      }
-      function setHandoff(kind, title, text){
-        var box = $("handoff-state"), t = $("handoff-title"), x = $("handoff-text");
-        if(box) box.className = "conn-state " + kind;
-        if(t) t.textContent = title;
-        if(x) x.textContent = text;
-      }
-      function handleAnswerLink(token){
-        // Esta pestaña ES la que creó el reto (el enlace se abrió o se
-        // pegó en la misma pestaña): la respuesta se aplica directamente.
-        if(pc && S.role === "host" && S.phase === "waiting-rival"){ applyAnswerToken(token); return; }
-        if(S.mode === "live") return;
-        // Pestaña nueva: actúa de mensajera y entrega la respuesta a la
-        // pestaña del reto del mismo navegador, esperando su confirmación.
-        show("home"); startLobby();
-        var box = $("handoff-box"); if(box) box.style.display = "block";
-        setHandoff("searching", "Entregando la respuesta a tu reto…", "Estamos pasando la respuesta a la pestaña donde creaste el reto, en este mismo navegador. Déjala abierta y vuelve a ella: la partida empezará sola.");
-        window.scrollTo(0,0);
-        if(typeof BroadcastChannel === "undefined"){
-          setHandoff("bad", "Este navegador no puede entregar la respuesta", "Abre el enlace de respuesta en la misma pestaña donde creaste el reto, o crea el reto de nuevo.");
-          return;
-        }
-        var bc = null, got = false, tries = 0, iv = null;
-        try{ bc = new BroadcastChannel("reto-rps-signal"); }catch(e){}
-        if(!bc){
-          setHandoff("bad", "No se pudo entregar la respuesta", "Abre el enlace de respuesta en la misma pestaña donde creaste el reto, o crea el reto de nuevo.");
-          return;
-        }
-        bc.onmessage = function(ev){
-          var d = ev && ev.data;
-          if(!d || d.kind !== "ack" || got) return;
-          got = true;
-          if(iv) clearInterval(iv);
-          setHandoff("ok", "¡Respuesta entregada!", "Vuelve a la pestaña donde creaste el reto: la partida empezará sola. Ya puedes cerrar esta pestaña.");
-          try{ bc.close(); }catch(e){}
-        };
-        var send = function(){ try{ bc.postMessage({ kind:"answer", token:token }); }catch(e){} };
-        send();
-        iv = setInterval(function(){
-          if(got){ clearInterval(iv); return; }
-          tries++;
-          send();
-          if(tries >= 40){
-            clearInterval(iv);
-            setHandoff("bad", "No encontramos la pestaña de tu reto", "Parece que la pestaña donde creaste el reto no está abierta en este mismo navegador. Crea un reto nuevo, mantén esa pestaña abierta y pide a tu rival que abra el enlace nuevo y te devuelva otro enlace de respuesta.");
-            try{ bc.close(); }catch(e){}
-          }
-        }, 1500);
-      }
       $("btn-retry-create").addEventListener("click", function(){
-        pubRoom({ t:"bye" });
+        if(S.mode === "live") pubRoom({ t:"bye" });
         teardownLive();
         $("create-result").style.display = "none";
         $("btn-create-room").style.display = "block";
         $("btn-create-room").disabled = false;
         $("btn-retry-create").style.display = "none";
-        toast("Crea un reto nuevo: se generarán rutas frescas de conexión");
-        // Vuelve a generar de inmediato para ahorrar pasos
+        toast("Creando un reto nuevo con un enlace nuevo");
         setTimeout(function(){ $("btn-create-room").click(); }, 60);
       });
       $("btn-cancel-room").addEventListener("click", function(){
-        pubRoom({ t:"bye" });
+        if(S.mode === "live") pubRoom({ t:"bye" });
         teardownLive();
         $("create-result").style.display = "none";
         $("btn-create-room").style.display = "block";
@@ -1741,100 +1603,71 @@
         show("home"); startLobby();
       });
 
-      /* -------- join room (el reto llega solo al abrir el enlace #reto=…) -------- */
-      async function processInviteToken(token){
+      /* -------- unirse a un reto aceptado -------- */
+      function joinRoom(invite){
         show("join");
-        var connEl = $("join-conn");
-        var warn = $("join-warn");
         S.myName = $("inp-name-invite").value || $("inp-name-join").value || $("inp-name").value;
         $("inp-name-join").value = S.myName; $("inp-name").value = S.myName;
-        if(pendingInviteMeta && pendingInviteMeta.name) S.oppName = pendingInviteMeta.name;
-        var invalid = validateLinkToken(extractToken(token), "reto");
-        if(invalid){
-          if(warn){ warn.textContent = invalid; warn.className = "code-warn show"; }
-          connEl.textContent = invalid;
-          connEl.className = "conn bad"; return;
-        }
-        if(warn){ warn.textContent = ""; warn.className = "code-warn"; }
-        connEl.textContent = "Cargando el reto del enlace y buscando rutas de conexión… puede tardar unos segundos."; connEl.className = "conn mid";
-        onRoomMsg = handleRoomMsg;
-        stopLobby();
-        destroyPeer();
-        if(typeof RTCPeerConnection === "undefined"){
-          connEl.textContent = "Este navegador no admite conexión WebRTC. Prueba con Chrome o Safari actualizados.";
-          connEl.className = "conn bad";
-          return;
-        }
+        S.format = invite.format;
+        S.oppName = invite.name || "Rival";
+        S.roomCode = invite.room;
+        S.oppId = ""; S.matchEpoch = 0;
         S.role = "guest"; S.mode = "live"; S.phase = "joining";
+        onRoomMsg = handleRoomMsg;
+        var warn = $("join-warn");
+        if(warn){ warn.textContent = ""; warn.className = "code-warn"; }
+        $("btn-retry-join").style.display = "none";
+        $("join-wait-text").textContent = "Esperando respuesta del retador";
+        setConnState("join", "searching", "Conectando con el retador…",
+          "Estamos avisando a " + S.oppName + ". No necesitas enviar ninguna confirmación por WhatsApp.");
+        var connEl = $("join-conn");
+        connEl.textContent = "Conectando con el retador…"; connEl.className = "conn mid";
+        subscribeRoom();
+        sendHello();
+        if(helloTimer) clearInterval(helloTimer);
+        var tries = 0;
+        helloTimer = setInterval(function(){
+          if(S.phase !== "joining"){ clearInterval(helloTimer); helloTimer = null; return; }
+          tries++;
+          if(tries > 20){
+            clearInterval(helloTimer); helloTimer = null;
+            setConnState("join", "bad", "El retador no responde",
+              "Puede que ya no esté esperando. Pide un enlace nuevo o crea tu propio reto.");
+            connEl.textContent = "El retador no respondió. Pide un enlace nuevo.";
+            connEl.className = "conn bad";
+            $("join-wait-text").textContent = "Sin respuesta del retador";
+            showRetry("guest");
+            return;
+          }
+          sendHello();
+        }, 3000);
+        publishPresence(false);
         renderPeople();
-        try{
-          var offer = await decodeSignal(token, "offer");
-          pc = newPeerConnection();
-          wireIceState("guest");
-          pc.ondatachannel = function(ev){ wireChannel(ev.channel); };
-          await pc.setRemoteDescription(offer);
-          var answer = await pc.createAnswer();
-          await pc.setLocalDescription(answer);
-          connEl.textContent = "Recopilando tus rutas de conexión hasta terminar (no cierres esta pantalla)…"; connEl.className = "conn mid";
-          var finalAnswer = await buildFinalLocalDescription(pc);
-          var code = await encodeSignal(finalAnswer, { n: myDisplayName() });
-          S.code = code;
-          var link = buildLink("resp", code);
-          $("join-answer-link").value = link;
-          $("btn-wa-answer").href = waLink("¡Acepté tu reto en El Reto! Soy " + myDisplayName() + ". Toca esta confirmación para volver a la misma plataforma y empezar la partida (ábrela con el mismo navegador donde creaste el reto y no cierres esa pestaña): " + link);
-          $("join-result").style.display = "block";
-          $("btn-retry-join").style.display = "none";
-          var jw = $("join-wait-text"); if(jw) jw.textContent = "Esperando que el retador toque tu confirmación";
-          var candCount2 = (finalAnswer.sdp.match(/a=candidate:/g) || []).length;
-          var routes2 = [];
-          if(iceTypesSeen.host) routes2.push("ruta local");
-          if(iceTypesSeen.srflx) routes2.push("ruta pública por internet");
-          if(iceTypesSeen.relay) routes2.push("relevo TURN para redes difíciles");
-          var routeNote2 = " Enlace verificado con " + candCount2 + " ruta(s) de conexión" + (routes2.length ? " (" + routes2.join(", ") + ")" : "") + ".";
-          setConnState("join", "searching", "Confirmación lista: esperando al retador", "Envía tu confirmación por WhatsApp con el botón de arriba. Cuando el retador la toque, volverá a esta misma plataforma y aquí verás la conexión." + routeNote2);
-          connEl.textContent = "Tu confirmación está lista:" + routeNote2 + " Envíala con el botón verde y quédate en esta pantalla: la partida empieza aquí mismo.";
-          connEl.className = "conn ok";
-          startConnectWatchdog("guest", 240000);
-        }catch(e){
-          S.mode = null; S.role = null; S.phase = "idle";
-          var msg2 = "Ese enlace de invitación no se pudo leer: " + (e && e.message ? e.message : "revísalo") + " Pide que te envíen el enlace completo de nuevo.";
-          if(warn){ warn.textContent = msg2; warn.className = "code-warn show"; }
-          connEl.textContent = msg2;
-          connEl.className = "conn bad";
-        }
       }
       $("btn-retry-join").addEventListener("click", function(){
+        if(S.mode === "live") pubRoom({ t:"bye" });
         teardownLive();
-        S.mode = null; S.role = null; S.phase = "idle";
-        $("join-result").style.display = "none";
-        $("btn-retry-join").style.display = "none";
-        var jc2 = $("join-conn"); jc2.textContent = "Pide al retador que cree un reto nuevo y te envíe un enlace de invitación nuevo; al tocarlo, el reto se cargará aquí."; jc2.className = "conn mid";
-        toast("Listo: pide un enlace de invitación nuevo");
+        show("home"); startLobby();
       });
       $("inp-name-join").addEventListener("input", function(){ S.myName = $("inp-name-join").value; });
 
       /* ================= navigation ================= */
+      function leaveLiveToHome(){
+        if(S.mode === "live"){ pubRoom({ t:"bye" }); teardownLive(); }
+        S.mode = null; S.phase = "idle";
+        $("create-result").style.display = "none";
+        $("btn-create-room").style.display = "block";
+        $("btn-create-room").disabled = false;
+        show("home"); startLobby(); publishPresence(false);
+      }
       document.querySelectorAll("[data-home]").forEach(function(b){
-        b.addEventListener("click", function(){
-          if(S.mode === "live"){ pubRoom({ t:"bye" }); teardownLive(); }
-          S.mode = null;
-          $("create-result").style.display = "none";
-          $("btn-create-room").style.display = "block";
-          $("btn-create-room").disabled = false;
-          $("join-result").style.display = "none";
-          show("home"); startLobby();
-        });
+        b.addEventListener("click", leaveLiveToHome);
       });
       $("brandHome").addEventListener("click", function(){
         if(S.screen === "game") return;
-        if(S.mode === "live"){ pubRoom({ t:"bye" }); teardownLive(); }
-        show("home"); startLobby();
+        leaveLiveToHome();
       });
-      $("btn-exit-game").addEventListener("click", function(){
-        if(S.mode === "live"){ pubRoom({ t:"bye" }); teardownLive(); }
-        S.mode = null; S.phase = "idle";
-        show("home"); startLobby();
-      });
+      $("btn-exit-game").addEventListener("click", leaveLiveToHome);
       $("btn-goto-create").addEventListener("click", function(){
         S.myName = $("inp-name").value;
         $("create-fmt-label").textContent = FORMATS[S.format].label;
@@ -1842,8 +1675,8 @@
       });
       $("btn-goto-join").addEventListener("click", function(){
         S.myName = $("inp-name").value || S.myName;
-        if(pendingInviteToken){ showInviteDecision(pendingInviteToken); return; }
-        toast("Toca el enlace que te enviaron: al entrar verás el reto y sus botones. También mira «Retos disponibles» aquí abajo.");
+        if(pendingInvite){ showInviteDecision(pendingInvite); return; }
+        toast("Toca el enlace que te enviaron o acepta un reto público de la lista.");
         var lb = $("lobby-box"); if(lb) lb.scrollIntoView({ behavior:"smooth", block:"center" });
       });
       $("btn-local").addEventListener("click", function(){ S.myName = $("inp-name").value; startMatch("local"); });
@@ -1857,61 +1690,78 @@
       });
 
       window.addEventListener("beforeunload", function(){
-        if(S.mode === "live"){ pubRoom({ t:"bye" }); }
+        if(S.mode === "live") pubRoom({ t:"bye" });
+        closeChallengeAnnounce();
+        publishPresence(true);
       });
 
-      /* -------- llegada por UN SOLO enlace a la MISMA plataforma --------
-         El enlace no lleva a otra página: trae al retado a El Reto, donde
-         el reto ya quedó creado. Primero pone su nombre (si no lo tiene) y
-         ahí mismo decide: aceptar, rechazar o crear un reto nuevo. Nada
-         se conecta ni se acepta solo. */
-      async function showInviteDecision(token){
-        pendingInviteToken = token;
-        var invalid = validateLinkToken(extractToken(token), "reto");
+      /* -------- llegada por enlace: decisión primero -------- */
+      function showInviteDecision(invite){
         show("invite");
         $("invite-decision").style.display = "block";
         $("invite-rejected").style.display = "none";
         var warn = $("invite-warn");
-        if(invalid){
-          warn.textContent = invalid; warn.className = "code-warn show";
+        if(!invite || !validRoomCode(invite.room)){
+          pendingInvite = null;
+          warn.textContent = "Este enlace no trae un código de sala válido. Pide que te lo envíen de nuevo, completo.";
+          warn.className = "code-warn show";
           $("btn-invite-accept").disabled = true;
           return;
         }
+        pendingInvite = invite;
+        S.format = invite.format;
+        if(invite.name) S.oppName = invite.name;
         warn.textContent = ""; warn.className = "code-warn";
         $("btn-invite-accept").disabled = false;
-        var meta = await peekInviteMeta(token);
-        pendingInviteMeta = meta || {};
-        if(meta && meta.name) S.oppName = meta.name;
-        var fmtTxt = (meta && meta.format && FORMATS[meta.format]) ? FORMATS[meta.format].label : "";
-        if(meta && meta.name){
+        var fmtTxt = FORMATS[invite.format].label;
+        if(invite.name){
           $("invite-from").innerHTML = "";
-          var b = document.createElement("b"); b.textContent = meta.name;
+          var b = document.createElement("b"); b.textContent = invite.name;
           $("invite-from").appendChild(b);
-          $("invite-from").appendChild(document.createTextNode(" te retó a piedra, papel o tijeras en vivo" + (fmtTxt ? ", formato " + fmtTxt + "," : "") + " en esta misma plataforma."));
+          $("invite-from").appendChild(document.createTextNode(
+            " te retó a piedra, papel o tijeras en vivo, formato " + fmtTxt + "."));
         }
-        if((S.myName || "").trim()){
-          $("inp-name-invite").value = S.myName;
-        }
-        renderLobby();
+        if((S.myName || "").trim()) $("inp-name-invite").value = S.myName;
+        renderLobby(); publishPresence(false);
+      }
+      function showLegacyInvite(){
+        show("invite");
+        pendingInvite = null;
+        $("invite-decision").style.display = "block";
+        $("invite-rejected").style.display = "none";
+        var warn = $("invite-warn");
+        warn.textContent = "Este enlace es de la versión anterior y ya no funciona. Pide un enlace nuevo o crea tu propio reto.";
+        warn.className = "code-warn show";
+        $("btn-invite-accept").disabled = true;
       }
       function goCreateFromInvite(){
         var n = $("inp-name-invite").value || S.myName || $("inp-name").value;
         if((n || "").trim()){ S.myName = n; $("inp-name").value = n; }
-        pendingInviteToken = null; pendingInviteMeta = {};
+        pendingInvite = null;
         $("create-fmt-label").textContent = FORMATS[S.format].label;
         show("create");
         toast("Crea tu reto nuevo aquí, en la misma plataforma");
+        publishPresence(false);
       }
       $("btn-invite-accept").addEventListener("click", function(){
         var n = ($("inp-name-invite").value || "").trim();
         if(!n){ toast("Primero escribe tu nombre para entrar al reto"); $("inp-name-invite").focus(); return; }
         S.myName = n; $("inp-name").value = n; $("inp-name-join").value = n;
-        if(!pendingInviteToken){ toast("Este reto ya no está cargado: pide el enlace de nuevo"); return; }
-        processInviteToken(pendingInviteToken);
+        if(!pendingInvite){ toast("Este reto ya no está cargado: pide el enlace de nuevo"); return; }
+        var invite = pendingInvite;
+        pendingInvite = null;
+        joinRoom(invite);
       });
       $("btn-invite-reject").addEventListener("click", function(){
+        if(pendingInvite && validRoomCode(pendingInvite.room)){
+          var name = ($("inp-name-invite").value || S.myName || "").trim();
+          publishTopic(roomTopic(pendingInvite.room),
+            { kind:"room", t:"reject", room:pendingInvite.room, name:name });
+        }
+        pendingInvite = null;
         $("invite-decision").style.display = "none";
         $("invite-rejected").style.display = "block";
+        publishPresence(false);
       });
       $("btn-rejected-accept").addEventListener("click", function(){
         $("invite-rejected").style.display = "none";
@@ -1921,12 +1771,12 @@
       $("btn-rejected-new").addEventListener("click", goCreateFromInvite);
       $("inp-name-invite").addEventListener("input", function(){ S.myName = $("inp-name-invite").value; });
 
-      /* -------- retar a alguien que está dentro de la plataforma -------- */
+      /* -------- retar a alguien por nombre -------- */
       $("btn-challenge-who").addEventListener("click", function(){
         var who = ($("inp-challenge-who").value || "").trim();
         if(!who){ toast("Escribe el nombre de la persona que quieres retar"); $("inp-challenge-who").focus(); return; }
         if(!(S.myName || "").trim()){ S.myName = ($("inp-name").value || "").trim(); }
-        if(!(S.myName || "").trim()){ toast("Primero escribe tu nombre arriba para entrar a la plataforma"); $("inp-name").focus(); return; }
+        if(!(S.myName || "").trim()){ toast("Primero escribe tu nombre para entrar a la plataforma"); $("inp-name").focus(); return; }
         directedTarget = who;
         renderPeople();
         $("create-target").style.display = "block";
@@ -1936,7 +1786,7 @@
         toast("Creando un reto dirigido a " + who);
       });
 
-      /* -------- al entrar a la plataforma, pide el nombre de una vez -------- */
+      /* -------- entrada a la plataforma -------- */
       function syncAllNames(n){
         S.myName = n;
         $("inp-name").value = n; $("inp-name-join").value = n;
@@ -1945,31 +1795,32 @@
         renderPeople();
       }
       $("inp-name").addEventListener("input", function(){ S.myName = $("inp-name").value; renderPeople(); });
+      $("inp-name").addEventListener("change", function(){ publishPresence(false); });
       $("btn-enter-platform").addEventListener("click", function(){
         var n = ($("inp-name-entry").value || "").trim();
         if(!n){ toast("Escribe tu nombre para entrar a la plataforma"); $("inp-name-entry").focus(); return; }
         syncAllNames(n);
         $("entry-gate").classList.remove("show");
         toast("Hola, " + n + ": ya estás dentro de El Reto");
-        if(pendingInviteToken) showInviteDecision(pendingInviteToken);
+        publishPresence(false);
+        if(pendingInvite) showInviteDecision(pendingInvite);
         else renderLobby();
       });
       $("inp-name-entry").addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); $("btn-enter-platform").click(); } });
 
-      /* -------- llegada por enlace: decisión primero, nunca aceptación automática -------- */
       window.addEventListener("hashchange", function(){
         var h = parseHash();
-        if(h.resp) handleAnswerLink(h.resp);
-        else if(h.reto && S.mode !== "live") showInviteDecision(h.reto);
+        if(h.legacy && S.mode !== "live") showLegacyInvite();
+        else if(h.invite && S.mode !== "live" &&
+                !(pendingInvite && pendingInvite.room === h.invite.room)) showInviteDecision(h.invite);
       });
 
       startLobby();
       renderLobby();
       var initialHash = parseHash();
-      if(initialHash.resp) handleAnswerLink(initialHash.resp);
-      else if(initialHash.reto) showInviteDecision(initialHash.reto);
+      if(initialHash.legacy) showLegacyInvite();
+      else if(initialHash.invite) showInviteDecision(initialHash.invite);
       else if(!(S.myName || "").trim()){
-        /* Entrada normal a la plataforma: solicita el nombre inmediatamente */
         $("entry-gate").classList.add("show");
         setTimeout(function(){ try{ $("inp-name-entry").focus(); }catch(e){} }, 350);
       }
